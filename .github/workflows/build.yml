@@ -1,0 +1,27 @@
+name: Build VoxBox Red Grey VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VoxBox Red Grey Plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxBox-Red-Grey-TAKASHI-G-Windows
+          path: build/*_artefacts/Release/**
+          if-no-files-found: error
